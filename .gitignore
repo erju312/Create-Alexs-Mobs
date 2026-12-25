@@ -4,9 +4,26 @@ build/
 out/
 bin/
 run/
+run-*/
 run-data/
 eclipse/
-local.properties
+
+# Local work, caches, and temporary files
+/.agents/
+/.codex/
+/outputs/
+/work/
+/config/
+/saves/
+/.gradle-user-home/
+.cache/
+.tmp/
+tmp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
 
 # IDE metadata
 .classpath
@@ -26,6 +43,26 @@ crash-reports/
 hs_err_pid*
 replay_pid*
 forge*changelog.txt
+
+# Machine-specific settings and secrets
+local.properties
+local.gradle.properties
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+credentials
+credentials.*
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
 
 # Packaged artifacts should be built locally, but the Gradle wrapper jar is source-controlled.
 *.jar
