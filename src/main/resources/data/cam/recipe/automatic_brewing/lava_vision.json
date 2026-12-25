@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "amount": 1000,
+      "fluid": "minecraft:lava",
+      "type": "neoforge:single"
+    },
+    {
+      "item": "alexsmobs:bone_serpent_tooth"
+    }
+  ],
+  "results": [
+    {
+      "amount": 1000,
+      "id": "create:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "alexsmobs:lava_vision"
+        },
+        "create:potion_fluid_bottle_type": "regular"
+      }
+    }
+  ],
+  "heat_requirement": "heated"
+}

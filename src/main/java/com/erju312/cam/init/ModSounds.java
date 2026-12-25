@@ -2,16 +2,16 @@ package com.erju312.cam.init;
 
 import com.erju312.cam.CAMMod;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS =
-        DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, CAMMod.MOD_ID);
+        DeferredRegister.create(Registries.SOUND_EVENT, CAMMod.MOD_ID);
 
-    public static final RegistryObject<SoundEvent> AIR_BURST = SOUND_EVENTS.register(
+    public static final DeferredHolder<SoundEvent, SoundEvent> AIR_BURST = SOUND_EVENTS.register(
         "air_burst",
         () -> SoundEvent.createVariableRangeEvent(CAMMod.id("air_burst"))
     );

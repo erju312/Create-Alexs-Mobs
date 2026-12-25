@@ -6,12 +6,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.fluids.ForgeFlowingFluid;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class ModFluids {
     private static final ResourceLocation POTION_STILL_TEXTURE = ResourceLocation.fromNamespaceAndPath("create", "fluid/potion_still");
@@ -23,9 +24,9 @@ public final class ModFluids {
     private static final int FISH_OIL_TINT = 0xFFFFD46A;
 
     public static final DeferredRegister<FluidType> FLUID_TYPES =
-        DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, CAMMod.MOD_ID);
+        DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, CAMMod.MOD_ID);
     public static final DeferredRegister<Fluid> FLUIDS =
-        DeferredRegister.create(ForgeRegistries.FLUIDS, CAMMod.MOD_ID);
+        DeferredRegister.create(Registries.FLUID, CAMMod.MOD_ID);
 
     public static final FluidEntry POISONOUS_ESSENCE =
         register("poisonous_essence", POISONOUS_ESSENCE_TINT, POTION_STILL_TEXTURE, POTION_FLOWING_TEXTURE);
@@ -43,7 +44,7 @@ public final class ModFluids {
     }
 
     private static FluidEntry register(String name, int tint, ResourceLocation stillTexture, ResourceLocation flowingTexture) {
-        RegistryObject<FluidType> fluidType = FLUID_TYPES.register(
+        DeferredHolder<FluidType, FluidType> fluidType = FLUID_TYPES.register(
             name,
             () -> new ModFluidType(
                 FluidType.Properties.create()
@@ -56,16 +57,16 @@ public final class ModFluids {
             )
         );
 
-        ForgeFlowingFluid.Properties[] properties = new ForgeFlowingFluid.Properties[1];
-        RegistryObject<FlowingFluid> source = FLUIDS.register(
+        BaseFlowingFluid.Properties[] properties = new BaseFlowingFluid.Properties[1];
+        DeferredHolder<Fluid, FlowingFluid> source = FLUIDS.register(
             name,
-            () -> new ForgeFlowingFluid.Source(properties[0])
+            () -> new BaseFlowingFluid.Source(properties[0])
         );
-        RegistryObject<FlowingFluid> flowing = FLUIDS.register(
+        DeferredHolder<Fluid, FlowingFluid> flowing = FLUIDS.register(
             "flowing_" + name,
-            () -> new ForgeFlowingFluid.Flowing(properties[0])
+            () -> new BaseFlowingFluid.Flowing(properties[0])
         );
-        properties[0] = new ForgeFlowingFluid.Properties(fluidType, source, flowing)
+        properties[0] = new BaseFlowingFluid.Properties(fluidType, source, flowing)
             .slopeFindDistance(4)
             .levelDecreasePerBlock(1)
             .tickRate(5);
@@ -74,7 +75,7 @@ public final class ModFluids {
     }
 
     private static FluidEntry registerFishOil() {
-        RegistryObject<FluidType> fluidType = FLUID_TYPES.register(
+        DeferredHolder<FluidType, FluidType> fluidType = FLUID_TYPES.register(
             "fish_oil",
             () -> new ModFluidType(
                 FluidType.Properties.create()
@@ -87,17 +88,17 @@ public final class ModFluids {
             )
         );
 
-        ForgeFlowingFluid.Properties[] properties = new ForgeFlowingFluid.Properties[1];
-        RegistryObject<FlowingFluid> source = FLUIDS.register(
+        BaseFlowingFluid.Properties[] properties = new BaseFlowingFluid.Properties[1];
+        DeferredHolder<Fluid, FlowingFluid> source = FLUIDS.register(
             "fish_oil",
-            () -> new ForgeFlowingFluid.Source(properties[0])
+            () -> new BaseFlowingFluid.Source(properties[0])
         );
-        RegistryObject<FlowingFluid> flowing = FLUIDS.register(
+        DeferredHolder<Fluid, FlowingFluid> flowing = FLUIDS.register(
             "flowing_fish_oil",
-            () -> new ForgeFlowingFluid.Flowing(properties[0])
+            () -> new BaseFlowingFluid.Flowing(properties[0])
         );
 
-        properties[0] = new ForgeFlowingFluid.Properties(fluidType, source, flowing)
+        properties[0] = new BaseFlowingFluid.Properties(fluidType, source, flowing)
             .slopeFindDistance(4)
             .levelDecreasePerBlock(1)
             .tickRate(5);
@@ -107,7 +108,7 @@ public final class ModFluids {
 
     public static final class ModItems {
         public static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, CAMMod.MOD_ID);
+            DeferredRegister.create(Registries.ITEM, CAMMod.MOD_ID);
 
         private ModItems() {
         }
@@ -119,7 +120,7 @@ public final class ModFluids {
 
     public static final class ModBlocks {
         public static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, CAMMod.MOD_ID);
+            DeferredRegister.create(Registries.BLOCK, CAMMod.MOD_ID);
 
         private ModBlocks() {
         }
@@ -130,9 +131,9 @@ public final class ModFluids {
     }
 
     public record FluidEntry(
-        RegistryObject<FluidType> type,
-        RegistryObject<FlowingFluid> source,
-        RegistryObject<FlowingFluid> flowing
+        DeferredHolder<FluidType, FluidType> type,
+        DeferredHolder<Fluid, FlowingFluid> source,
+        DeferredHolder<Fluid, FlowingFluid> flowing
     ) {
     }
 }

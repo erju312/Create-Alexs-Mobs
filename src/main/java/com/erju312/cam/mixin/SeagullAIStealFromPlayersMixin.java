@@ -25,10 +25,10 @@ public class SeagullAIStealFromPlayersMixin {
     private int fleeTime;
 
     @Inject(
-        method = "m_8037_",
+        method = "tick",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/item/ItemStack;m_41777_()Lnet/minecraft/world/item/ItemStack;",
+            target = "Lnet/minecraft/world/item/ItemStack;copy()Lnet/minecraft/world/item/ItemStack;",
             shift = At.Shift.BEFORE,
             remap = false
         ),

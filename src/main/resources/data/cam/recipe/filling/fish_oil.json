@@ -6,13 +6,13 @@
     },
     {
       "amount": 250,
-      "fluid": "cam:poisonous_essence",
-      "nbt": {}
+      "fluid": "cam:fish_oil",
+      "type": "neoforge:single"
     }
   ],
   "results": [
     {
-      "item": "alexsmobs:poison_bottle"
+      "id": "alexsmobs:fish_oil"
     }
   ]
 }

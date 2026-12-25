@@ -10,7 +10,9 @@
     }
   ],
   "result": {
-    "item": "create:copper_backtank",
-    "nbt": "{CAMSeagullRepellent:1b}"
+    "id": "create:copper_backtank",
+    "components": {
+      "minecraft:custom_data": "{CAMSeagullRepellent:1b}"
+    }
   }
 }

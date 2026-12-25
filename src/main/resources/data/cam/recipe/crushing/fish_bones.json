@@ -1,24 +1,24 @@
 {
-  "type": "create:milling",
+  "type": "create:crushing",
   "ingredients": [
     {
       "item": "alexsmobs:fish_bones"
     }
   ],
-  "processingTime": 150,
+  "processingTime": 250,
   "results": [
     {
       "count": 2,
-      "item": "minecraft:bone_meal"
+      "id": "minecraft:bone_meal"
     },
     {
       "chance": 0.25,
       "count": 2,
-      "item": "minecraft:bone_meal"
+      "id": "minecraft:bone_meal"
     },
     {
       "chance": 0.25,
-      "item": "minecraft:white_dye"
+      "id": "minecraft:white_dye"
     }
   ]
 }

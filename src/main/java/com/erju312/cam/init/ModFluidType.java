@@ -1,9 +1,7 @@
 package com.erju312.cam.init;
 
-import java.util.function.Consumer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.minecraftforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidType;
 
 public class ModFluidType extends FluidType {
     private final ResourceLocation stillTexture;
@@ -17,23 +15,15 @@ public class ModFluidType extends FluidType {
         this.tintColor = tintColor;
     }
 
-    @Override
-    public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
-        consumer.accept(new IClientFluidTypeExtensions() {
-            @Override
-            public ResourceLocation getStillTexture() {
-                return stillTexture;
-            }
+    public ResourceLocation stillTexture() {
+        return stillTexture;
+    }
 
-            @Override
-            public ResourceLocation getFlowingTexture() {
-                return flowingTexture;
-            }
+    public ResourceLocation flowingTexture() {
+        return flowingTexture;
+    }
 
-            @Override
-            public int getTintColor() {
-                return tintColor;
-            }
-        });
+    public int tintColor() {
+        return tintColor;
     }
 }

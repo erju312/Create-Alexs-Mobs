@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "amount": 1000,
+      "type": "neoforge:components",
+      "fluids": "create:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:poison"
+        },
+        "create:potion_fluid_bottle_type": "regular"
+      }
+    },
+    {
+      "item": "alexsmobs:rattlesnake_rattle"
+    }
+  ],
+  "results": [
+    {
+      "amount": 1000,
+      "id": "cam:poisonous_essence"
+    }
+  ],
+  "heat_requirement": "heated"
+}

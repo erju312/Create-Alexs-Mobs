@@ -1,19 +1,18 @@
 package com.erju312.cam.event;
 
-import com.erju312.cam.CAMMod;
+import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.content.equipment.armor.BacktankUtil;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.world.item.component.CustomData;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraft.core.registries.BuiltInRegistries;
 
-@Mod.EventBusSubscriber(modid = CAMMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class CreativeTabEvents {
     private static final ResourceKey<CreativeModeTab> CREATE_BASE_TAB =
         ResourceKey.create(Registries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath("create", "base"));
@@ -23,7 +22,6 @@ public final class CreativeTabEvents {
     private CreativeTabEvents() {
     }
 
-    @SubscribeEvent
     public static void addRepellentBacktanks(BuildCreativeModeTabContentsEvent event) {
         if (!CREATE_BASE_TAB.equals(event.getTabKey())) {
             return;
@@ -34,14 +32,15 @@ public final class CreativeTabEvents {
     }
 
     private static void acceptRepellentBacktank(BuildCreativeModeTabContentsEvent event, ResourceLocation itemId) {
-        Item item = ForgeRegistries.ITEMS.getValue(itemId);
-        if (item == null) {
+        if (!BuiltInRegistries.ITEM.containsKey(itemId)) {
             return;
         }
 
+        Item item = BuiltInRegistries.ITEM.get(itemId);
         ItemStack stack = new ItemStack(item);
-        stack.getOrCreateTag().putBoolean(BacktankSeagullRepellentHandler.REPELLENT_TAG, true);
-        stack.getOrCreateTag().putFloat("Air", BacktankUtil.maxAir(stack));
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag ->
+            tag.putBoolean(BacktankSeagullRepellentHandler.REPELLENT_TAG, true));
+        stack.set(AllDataComponents.BACKTANK_AIR, BacktankUtil.maxAir(stack));
         event.accept(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
     }
 }

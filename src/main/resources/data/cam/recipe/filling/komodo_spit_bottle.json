@@ -5,14 +5,14 @@
       "item": "minecraft:glass_bottle"
     },
     {
-      "amount": 250,
-      "fluid": "cam:fish_oil",
-      "nbt": {}
+      "amount": 1000,
+      "fluid": "cam:komodo_spit",
+      "type": "neoforge:single"
     }
   ],
   "results": [
     {
-      "item": "alexsmobs:fish_oil"
+      "id": "alexsmobs:komodo_spit_bottle"
     }
   ]
 }

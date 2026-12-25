@@ -1,12 +1,11 @@
 {
   "type": "create:mechanical_crafting",
-  "acceptMirrored": false,
   "key": {
     "B": {
       "item": "minecraft:book"
     },
     "D": {
-      "tag": "forge:dyes/green"
+      "tag": "c:dyes/green"
     },
     "I": {
       "tag": "alexsmobs:animal_dictionary_ingredient"
@@ -16,6 +15,7 @@
     "BDI"
   ],
   "result": {
-    "item": "alexsmobs:animal_dictionary"
-  }
+    "id": "alexsmobs:animal_dictionary"
+  },
+  "accept_mirrored": false
 }

@@ -8,7 +8,7 @@
   "results": [
     {
       "amount": 75,
-      "fluid": "cam:fish_oil"
+      "id": "cam:fish_oil"
     }
   ]
 }

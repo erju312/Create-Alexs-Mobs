@@ -1,0 +1,34 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "amount": 1000,
+      "type": "neoforge:components",
+      "fluids": "create:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "alexsmobs:poison_resistance"
+        },
+        "create:potion_fluid_bottle_type": "regular"
+      }
+    },
+    {
+      "amount": 250,
+      "fluid": "cam:komodo_spit",
+      "type": "neoforge:single"
+    }
+  ],
+  "results": [
+    {
+      "amount": 1000,
+      "id": "create:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "alexsmobs:long_poison_resistance"
+        },
+        "create:potion_fluid_bottle_type": "regular"
+      }
+    }
+  ],
+  "heat_requirement": "heated"
+}

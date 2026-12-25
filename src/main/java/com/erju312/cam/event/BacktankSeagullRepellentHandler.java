@@ -6,29 +6,30 @@ import com.erju312.cam.init.ModSounds;
 import com.simibubi.create.content.equipment.armor.BacktankUtil;
 import com.simibubi.create.foundation.particle.AirParticleData;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
 
-@Mod.EventBusSubscriber(modid = CAMMod.MOD_ID)
+@EventBusSubscriber(modid = CAMMod.MOD_ID)
 public final class BacktankSeagullRepellentHandler {
     public static final String REPELLENT_TAG = "CAMSeagullRepellent";
     public static final String GEAR_BURST_COUNT_TAG = "CAMGearBurstCount";
@@ -47,12 +48,12 @@ public final class BacktankSeagullRepellentHandler {
     }
 
     @SubscribeEvent
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) {
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide) {
             return;
         }
 
-        Player player = event.player;
         CompoundTag data = player.getPersistentData();
         int cooldown = data.getInt(COOLDOWN_TAG);
         if (cooldown > 0) {
@@ -61,9 +62,8 @@ public final class BacktankSeagullRepellentHandler {
     }
 
     @SubscribeEvent
-    public static void onLivingTick(LivingEvent.LivingTickEvent event) {
-        LivingEntity entity = event.getEntity();
-        if (entity.level().isClientSide || !(entity instanceof Mob seagull) || !isSeagull(seagull)) {
+    public static void onLivingTick(EntityTickEvent.Pre event) {
+        if (!(event.getEntity() instanceof Mob seagull) || seagull.level().isClientSide || !isSeagull(seagull)) {
             return;
         }
 
@@ -71,7 +71,8 @@ public final class BacktankSeagullRepellentHandler {
     }
 
     public static boolean hasRepellentBacktank(ItemStack stack) {
-        return !stack.isEmpty() && isCreateBacktank(stack) && stack.hasTag() && stack.getTag().getBoolean(REPELLENT_TAG);
+        return !stack.isEmpty() && isCreateBacktank(stack)
+            && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean(REPELLENT_TAG);
     }
 
     private static boolean hasRepellentBacktank(Player player) {
@@ -84,12 +85,12 @@ public final class BacktankSeagullRepellentHandler {
     }
 
     private static boolean isCreateBacktank(ItemStack stack) {
-        ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
         return itemId != null && "create".equals(itemId.getNamespace()) && itemId.getPath().endsWith("_backtank");
     }
 
     private static boolean isSeagull(Mob mob) {
-        ResourceLocation entityId = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
+        ResourceLocation entityId = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
         return SEAGULL_ID.equals(entityId);
     }
 
@@ -148,11 +149,11 @@ public final class BacktankSeagullRepellentHandler {
     }
 
     private static void markGearBurst(Player player, ItemStack backtank) {
-        CompoundTag tag = backtank.getOrCreateTag();
-        int burstCount = tag.getInt(GEAR_BURST_COUNT_TAG);
-        burstCount = burstCount == Integer.MAX_VALUE ? 1 : burstCount + 1;
-        tag.putInt(GEAR_BURST_COUNT_TAG, burstCount);
-        tag.putLong(GEAR_BURST_TIME_TAG, player.level().getGameTime());
+        CustomData.update(DataComponents.CUSTOM_DATA, backtank, tag -> {
+            int burstCount = tag.getInt(GEAR_BURST_COUNT_TAG);
+            tag.putInt(GEAR_BURST_COUNT_TAG, burstCount == Integer.MAX_VALUE ? 1 : burstCount + 1);
+            tag.putLong(GEAR_BURST_TIME_TAG, player.level().getGameTime());
+        });
     }
 
     private static boolean hasEnoughAir(Player player) {
@@ -164,9 +165,9 @@ public final class BacktankSeagullRepellentHandler {
         return BacktankUtil.getAir(backtank) >= getAirCost(backtank);
     }
 
-    private static float getAirCost(ItemStack backtank) {
+    private static int getAirCost(ItemStack backtank) {
         double ratio = ModConfigs.COMMON.seagullRepellentAirCostPercent.get() / 100.0D;
-        return Math.max(1.0F, (float) (BacktankUtil.maxAir(backtank) * ratio));
+        return Math.max(1, (int) Math.round(BacktankUtil.maxAir(backtank) * ratio));
     }
 
     private static int getCooldownTicks() {

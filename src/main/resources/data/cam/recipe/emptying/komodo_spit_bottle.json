@@ -7,11 +7,11 @@
   ],
   "results": [
     {
-      "item": "minecraft:glass_bottle"
+      "id": "minecraft:glass_bottle"
     },
     {
       "amount": 1000,
-      "fluid": "cam:komodo_spit"
+      "id": "cam:komodo_spit"
     }
   ]
 }

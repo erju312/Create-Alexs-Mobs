@@ -1,15 +1,15 @@
 # Create: Alex's Mobs
 
-Create: Alex's Mobs is a small Forge addon that connects Alex's Mobs items, fluids, and mob behavior with Create automation.
+Create: Alex's Mobs is a small NeoForge addon that connects Alex's Mobs items, fluids, and mob behavior with Create automation.
 
 The mod focuses on datapack-style recipes and compatibility polish: Create machines can process Alex's Mobs items, several mob fluids become automatable, and a few awkward JEI/generated-recipe cases are cleaned up.
 
 ## Requirements
 
-- Minecraft 1.20.1
-- Forge 47.4.10 or newer
-- Create 6.0.8 or newer
-- Alex's Mobs 1.22.9 or newer
+- Minecraft 1.21.1 and Java 21
+- NeoForge 21.1.219 or newer in the 21.1 series
+- Create 6.0.10 for Minecraft 1.21.1
+- Raguto's Alex's Mobs 1.21.1 Port (1.22.17) and its Citadel dependency
 - JEI is optional, but recommended for recipe viewing
 
 Install this mod on both the client and the server.
@@ -68,7 +68,7 @@ Hold Shift over the crafted backtank to see the extra tooltip.
 
 ## Configuration
 
-Forge generates `config/cam-common.toml` after the mod starts. It includes options for:
+NeoForge generates `config/cam-common.toml` after the mod starts. It includes options for:
 
 - Enabling Create filters for crow item deposits.
 - Seagull repellent range, cooldown, air cost, repel duration, and flight target distance.
@@ -77,21 +77,13 @@ Forge generates `config/cam-common.toml` after the mod starts. It includes optio
 
 ## Building From Source
 
-The project expects Create, Alex's Mobs, and JEI jars to be available locally for compilation. They are not redistributed in this repository.
-
-Use one of these options:
-
-- Put the dependency jars in a local `libs/` folder.
-- Create a `local.properties` file with `local_mods_dir=C:/path/to/your/minecraft/mods`.
-- Set the `CAM_LOCAL_MODS_DIR` environment variable to your local mods folder.
-
-Then run:
+Set `JAVA_HOME` to a JDK 21 installation, then run:
 
 ```powershell
 .\gradlew.bat build
 ```
 
-The built jar will be in `build/libs/`.
+Gradle resolves the pinned compile dependencies. The built jar is `build/libs/cam-1.4.0-neoforge.jar`.
 
 ## Credits
 

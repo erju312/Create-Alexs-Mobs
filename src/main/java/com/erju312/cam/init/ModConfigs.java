@@ -1,14 +1,14 @@
 package com.erju312.cam.init;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
 public final class ModConfigs {
-    public static final ForgeConfigSpec COMMON_SPEC;
+    public static final ModConfigSpec COMMON_SPEC;
     public static final Common COMMON;
 
     static {
-        Pair<Common, ForgeConfigSpec> pair = new ForgeConfigSpec.Builder().configure(Common::new);
+        Pair<Common, ModConfigSpec> pair = new ModConfigSpec.Builder().configure(Common::new);
         COMMON = pair.getLeft();
         COMMON_SPEC = pair.getRight();
     }
@@ -17,25 +17,25 @@ public final class ModConfigs {
     }
 
     public static final class Common {
-        public final ForgeConfigSpec.BooleanValue crowCreateFiltersEnabled;
+        public final ModConfigSpec.BooleanValue crowCreateFiltersEnabled;
 
-        public final ForgeConfigSpec.BooleanValue seagullRepellentEnabled;
-        public final ForgeConfigSpec.DoubleValue seagullRepellentRange;
-        public final ForgeConfigSpec.DoubleValue seagullRepellentCooldownSeconds;
-        public final ForgeConfigSpec.DoubleValue seagullRepellentAirCostPercent;
-        public final ForgeConfigSpec.IntValue seagullRepelDurationTicks;
-        public final ForgeConfigSpec.DoubleValue seagullRepelTargetDistance;
+        public final ModConfigSpec.BooleanValue seagullRepellentEnabled;
+        public final ModConfigSpec.DoubleValue seagullRepellentRange;
+        public final ModConfigSpec.DoubleValue seagullRepellentCooldownSeconds;
+        public final ModConfigSpec.DoubleValue seagullRepellentAirCostPercent;
+        public final ModConfigSpec.IntValue seagullRepelDurationTicks;
+        public final ModConfigSpec.DoubleValue seagullRepelTargetDistance;
 
-        public final ForgeConfigSpec.BooleanValue gearBurstAnimationEnabled;
-        public final ForgeConfigSpec.DoubleValue gearBurstSpeedMultiplier;
-        public final ForgeConfigSpec.DoubleValue gearBurstReturnSeconds;
+        public final ModConfigSpec.BooleanValue gearBurstAnimationEnabled;
+        public final ModConfigSpec.DoubleValue gearBurstSpeedMultiplier;
+        public final ModConfigSpec.DoubleValue gearBurstReturnSeconds;
 
-        public final ForgeConfigSpec.BooleanValue lavaBottleFuelEnabled;
-        public final ForgeConfigSpec.DoubleValue lavaBottleBurnSeconds;
-        public final ForgeConfigSpec.BooleanValue fishOilBottleFuelEnabled;
-        public final ForgeConfigSpec.DoubleValue fishOilBottleBurnSeconds;
+        public final ModConfigSpec.BooleanValue lavaBottleFuelEnabled;
+        public final ModConfigSpec.DoubleValue lavaBottleBurnSeconds;
+        public final ModConfigSpec.BooleanValue fishOilBottleFuelEnabled;
+        public final ModConfigSpec.DoubleValue fishOilBottleBurnSeconds;
 
-        private Common(ForgeConfigSpec.Builder builder) {
+        private Common(ModConfigSpec.Builder builder) {
             builder.push("crow");
             crowCreateFiltersEnabled = builder
                 .comment("Allow crows to use Create filters displayed in item frames when depositing items.")

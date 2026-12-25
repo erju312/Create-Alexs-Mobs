@@ -5,14 +5,14 @@
       "item": "minecraft:glass_bottle"
     },
     {
-      "amount": 1000,
-      "fluid": "cam:komodo_spit",
-      "nbt": {}
+      "amount": 250,
+      "fluid": "cam:poisonous_essence",
+      "type": "neoforge:single"
     }
   ],
   "results": [
     {
-      "item": "alexsmobs:komodo_spit_bottle"
+      "id": "alexsmobs:poison_bottle"
     }
   ]
 }

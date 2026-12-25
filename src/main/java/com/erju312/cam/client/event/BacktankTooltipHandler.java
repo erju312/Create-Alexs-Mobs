@@ -5,12 +5,12 @@ import com.erju312.cam.event.BacktankSeagullRepellentHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 
-@Mod.EventBusSubscriber(modid = CAMMod.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = CAMMod.MOD_ID, value = Dist.CLIENT)
 public final class BacktankTooltipHandler {
     private BacktankTooltipHandler() {
     }

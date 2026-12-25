@@ -10,7 +10,9 @@
     }
   ],
   "result": {
-    "item": "create:netherite_backtank",
-    "nbt": "{CAMSeagullRepellent:1b}"
+    "id": "create:netherite_backtank",
+    "components": {
+      "minecraft:custom_data": "{CAMSeagullRepellent:1b}"
+    }
   }
 }
